@@ -8,7 +8,7 @@ license = { text = "MIT" }
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "pydantic>=2.6"]  # pydantic: only for the vendored conformance kit (vendor/jass_sdk)
+dev = ["pytest>=8", "jass-sdk @ git+https://github.com/JoelNiklaus/jass-sdk@v1.0.0"]  # the conformance kit
 
 [project.scripts]
 jass-bot-starter = "starter_bot.__main__:main"

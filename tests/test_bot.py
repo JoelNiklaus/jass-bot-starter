@@ -128,3 +128,15 @@ def test_bad_requests_get_an_error_not_a_crash(server):
     assert _call(server, "POST", "/v1/act", b"x" * (MAX_BODY_BYTES + 1))[0] == 413
     assert _call(server, "GET", "/nope")[0] == 404
     assert _call(server, "GET", "/v1/info")[0] == 200  # still serving
+
+
+def test_the_leaderboards_conformance_kit_passes():
+    """The kit the Space runs on every submitted image (`jass-sdk check`), here against the bot in this process."""
+    check = pytest.importorskip("jass_sdk.check", reason="pip install -e '.[dev]' installs jass-sdk")
+    server = make_server("127.0.0.1", 0, name="jass-bot-starter", version="test")
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        report = check.run_check(check.http_transport(f"http://127.0.0.1:{server.server_address[1]}"))
+    finally:
+        server.shutdown()
+    assert report["ok"], {k: v for k, v in report["checks"].items() if not v["ok"]}
