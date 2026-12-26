@@ -17,6 +17,9 @@ jass-bot-starter = "starter_bot.__main__:main"
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.hatch.metadata]
+allow-direct-references = true  # jass-sdk straight from its GitHub tag
+
 [tool.hatch.build.targets.wheel]
 packages = ["starter_bot"]
 
