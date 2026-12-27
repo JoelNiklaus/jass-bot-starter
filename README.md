@@ -5,6 +5,9 @@ ready to fork: a protocol server and a readable strategy in plain Python (standa
 that plays duplicate matches on the public practice deals, and a Dockerfile. Replace the strategy, build the image,
 submit it.
 
+For a Python server around your own `act` function, see [jass-sdk](https://github.com/JoelNiklaus/jass-sdk).
+For Rust, see [jass-bot-kit](https://github.com/JoelNiklaus/jass-bot-kit). Both use `jass-arena/1` and the same `jass-sdk check`.
+
 | | |
 |---|---|
 | Strategy | `starter_bot/strategy.py`: about 60 lines of rules (trump by hand score, push when weak; cheapest winning card, smear points onto a partner who has won, lead a card nobody can beat by counting played cards) |
@@ -131,3 +134,5 @@ Questions, bugs, appeals: [issues](https://github.com/JoelNiklaus/jass-bot-start
 ## Licence
 
 MIT (see [LICENSE](LICENSE)). Your fork may use any licence you like; declare it when you register the bot.
+
+[Changelog](CHANGELOG.md) · [Citation](CITATION.cff)
